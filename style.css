@@ -1,4 +1,4 @@
-@import url("cairo.css");
+@import url("cairo.css?v=20261209a");
 :root{
   --paper:#f7f9f5; --card:#ffffff; --ink:#1a1a1a; --ink2:#3a4640; --muted:#5b6b5e;
   --line:#e3e8e1; --line2:#eef1ed;
