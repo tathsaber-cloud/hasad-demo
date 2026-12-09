@@ -10,7 +10,7 @@
 html,body{margin:0;padding:0}
 body{
   background:var(--paper); color:var(--ink);
-  font-family:'Cairo','Segoe UI',system-ui,sans-serif;
+  font-family:'Cairo','Noto Color Emoji','Segoe UI',system-ui,sans-serif;
   font-size:15px; line-height:1.7;
   -webkit-font-smoothing:antialiased;
 }
