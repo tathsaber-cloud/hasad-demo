@@ -80,3 +80,56 @@
     });
   }
 })();
+
+/* ---- real filtering: governorate chips + price sort on category pages ---- */
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('a.card'));
+  if(!chips.length||!cards.length) return;
+  var bar=chips[0].parentElement;
+  var empty=document.createElement('div');
+  empty.className='empty'; empty.style.display='none';
+  empty.textContent='مفيش إعلانات في المحافظة دي دلوقتي — جرّب «كل المحافظات».';
+  bar.parentNode.insertBefore(empty, bar.nextSibling);
+
+  var order=cards.slice();
+  var gov='';
+  var priceOf=function(c){
+    var m=(c.textContent||'').match(/([\d,]{3,})\s*جنيه/);
+    return m?parseInt(m[1].replace(/,/g,''),10):null;
+  };
+  function apply(){
+    var sort=sel?sel.value:'';
+    var list=order.filter(function(c){ return !gov || (c.textContent||'').indexOf(gov)>-1; });
+    if(sort==='low'||sort==='high'){
+      list=list.slice().sort(function(a,b){
+        var x=priceOf(a), y=priceOf(b);
+        if(x===null&&y===null) return 0;
+        if(x===null) return 1; if(y===null) return -1;
+        return sort==='low'? x-y : y-x;
+      });
+    }
+    var host=cards[0].parentElement;
+    list.forEach(function(c){ host.appendChild(c); });
+    cards.forEach(function(c){ c.style.display=list.indexOf(c)>-1?'':'none'; });
+    empty.style.display=list.length?'none':'block';
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(o){ o.classList.remove('on'); });
+      ch.classList.add('on');
+      var t=ch.textContent.trim();
+      gov=/^كل/.test(t)?'':t;
+      apply();
+    });
+  });
+  var sel=document.createElement('select');
+  sel.className='sortsel';
+  sel.innerHTML='<option value="">الأحدث</option><option value="low">الأرخص أولاً</option><option value="high">الأغلى أولاً</option>';
+  sel.addEventListener('change',apply);
+  var wrap=document.createElement('div');
+  wrap.className='sortwrap';
+  wrap.appendChild(sel);
+  bar.parentNode.insertBefore(wrap, empty);
+  apply();
+})();

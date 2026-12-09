@@ -405,3 +405,5 @@ html{scroll-behavior:smooth}
 .notice p{font-size:12px;line-height:1.8;color:#7a5a1f;margin-top:6px}
 .empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
 .price{font-size:13px;color:var(--brand-dark);margin-top:4px}
+.sortwrap{margin:10px 0 2px}
+.sortsel{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13px;color:var(--ink)}
